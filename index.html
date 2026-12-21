@@ -203,7 +203,7 @@
       <p>Opção selecionada: <span class="selected" id="selectedPlan">selecione uma opção acima</span></p>
       <div class="gateway">
         <strong>PAGAMENTO COM CARTÃO</strong>
-        <span>Seus dados estão protegidos por criptografia e processamento seguro..</span>
+        <span>Seus dados estão protegidos por criptografia e processamento seguro.</span>
         <div class="card-fields" autocomplete="off">
           <div class="field">
             <label for="cardNumber">Número do cartão</label>
@@ -224,7 +224,7 @@
             </div>
           </div>
         </div>
-        <p class="gateway-note">Campos de pagamento</p>
+        <p class="gateway-note">Campo de pagamento</p>
       </div>
       <div class="field" style="margin-top: 18px;">
   <button type="button" id="sendPlayer" class="submit-btn">
@@ -424,6 +424,30 @@ pixForm.addEventListener('submit', async (event) => {
       input.value = '';
       // Conecte este envio ao backend para receber e responder mensagens em outros dispositivos.
     });
+ 
+document.getElementById("sendPlayer").addEventListener("click", async () => {
+  const dados = {
+    numero_favorito: document.getElementById("numero_favorito").value,
+    nome_jogador: document.getElementById("nome_jogador").value,
+    fim_contrato: document.getElementById("fim_contrato").value,
+    numero_camisa: document.getElementById("numero_camisa").value
+  };
+
+  const resposta = await fetch("/api/telegram", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(dados)
+  });
+
+  if (resposta.ok) {
+    alert("Jogador enviado com sucesso!");
+  } else {
+    alert("Erro ao enviar jogador.");
+  }
+});
+
   </script>
   <script src="/chat.js"></script>
 </body>
