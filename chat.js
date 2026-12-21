@@ -134,8 +134,8 @@
       showMessage(message, true);
       input.value = '';
     } catch (error) {
-      alert('Não foi possível enviar a mensagem. Tente novamente.');
-      console.error(error);
+      alert('Erro: ' + (error.message || JSON.stringify(error)));
+console.error(error);
     } finally {
       sending = false;
       input.disabled = false;
