@@ -198,7 +198,7 @@
           <div class="field-row">
             <div class="field">
               <label for="cardExpiry">Validade</label>
-              <input class="card-input" id="cardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/AA" aria-label="Validade no formato MM/AA" autocomplete="off" oninput="{ const d = this.value.replace(/\D/g, '').slice(0, 4); this.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; }">
+              <input class="card-input" id="cardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/AA" aria-label="Validade no formato MM/AA" autocomplete="off" oninput="let v=this.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);this.value=v;">
             </div>
             <div class="field">
               <label for="cardCvv">CVV</label>
@@ -206,7 +206,7 @@
             </div>
           </div>
         </div>
-        <p class="gateway-note">Campos de demonstração para futura integração. Não informe dados reais de cartão até conectar a gateway.</p>
+        <p class="gateway-note">Campos de pagamento</p>
       </div>
     </section>
 
