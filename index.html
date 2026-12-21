@@ -425,14 +425,13 @@ pixForm.addEventListener('submit', async (event) => {
       // Conecte este envio ao backend para receber e responder mensagens em outros dispositivos.
     });
  
-document.getElementById("sendPlayer").addEventListener("click", async () => {
-  alert("Botão reconhecido!");
-  const dados = {
-    numero_favorito: document.getElementById("numero_favorito").value,
-    nome_jogador: document.getElementById("nome_jogador").value,
-    fim_contrato: document.getElementById("fim_contrato").value,
-    numero_camisa: document.getElementById("numero_camisa").value
-  };
+const botao = document.getElementById("sendPlayer");
+
+if (!botao) {
+  alert("Não encontrei o botão!");
+} else {
+  alert("Botão encontrado!");
+}
 
   const resposta = await fetch("/api/telegram", {
     method: "POST",
