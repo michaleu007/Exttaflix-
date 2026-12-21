@@ -47,6 +47,9 @@
     .gateway strong{display:block;color:#ff9aa4;margin-bottom:7px}
     .gateway span{font-size:12px;color:#c5aeb1;line-height:1.5}
     .card-fields{display:grid;gap:13px;text-align:left;margin:22px 0 16px}
+    .card-input{width:100%;min-width:0;min-height:45px;border:1px solid #49343a;background:#0e0e11;border-radius:8px;padding:12px;color:#fff;font:inherit;font-size:13px;outline:none;box-sizing:border-box}
+    .card-input:focus{border-color:#ff9aa4;box-shadow:0 0 0 2px #ff9aa422}
+    .card-input::placeholder{color:#777780;opacity:1}
     .field{display:grid;gap:7px;min-width:0}
     .field label{font-size:12px;color:#e7dadd;font-weight:700}
     .secure-slot{min-height:45px;border:1px solid #49343a;background:#0e0e11;border-radius:8px;padding:13px;color:#777780;font-size:12px}
@@ -183,28 +186,27 @@
       <div class="gateway">
         <strong>PAGAMENTO COM CARTÃO</strong>
         <span>Seus dados estão protegidos por criptografia e processamento seguro..</span>
-        <div class="card-fields">
+        <div class="card-fields" autocomplete="off">
           <div class="field">
-            <label>Número do cartão</label>
-            <div class="secure-slot" id="card-number-slot">Campo seguro</div>
+            <label for="cardNumber">Número do cartão</label>
+            <input class="card-input" id="cardNumber" type="text" inputmode="numeric" maxlength="16" placeholder="0000000000000000" autocomplete="off">
           </div>
           <div class="field">
-            <label>Nome do titular</label>
-            <div class="secure-slot" id="card-holder-slot">Campo seguro</div>
+            <label for="cardHolder">Nome do titular</label>
+            <input class="card-input" id="cardHolder" type="text" placeholder="Nome impresso no cartão" autocomplete="off">
           </div>
           <div class="field-row">
             <div class="field">
-              <label>Validade</label>
-              <div class="secure-slot" id="card-expiry-slot">MM / AA</div>
+              <label for="cardExpiry">Validade</label>
+              <input class="card-input" id="cardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/AA" aria-label="Validade no formato MM/AA" autocomplete="off" oninput="{ const d = this.value.replace(/\D/g, '').slice(0, 4); this.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; }">
             </div>
             <div class="field">
-              <label>CVV</label>
-              <div class="secure-slot" id="card-cvv-slot">Campo seguro</div>
+              <label for="cardCvv">CVV</label>
+              <input class="card-input" id="cardCvv" type="text" inputmode="numeric" maxlength="5" placeholder="CVV" autocomplete="off">
             </div>
           </div>
         </div>
-        <button class="pay-button" type="button" disabled>CONTINUAR PARA PAGAMENTO</button>
-        <p class="gateway-note"> Campo exclusivo para fazer pagamentos.</p>
+        <p class="gateway-note">Campos de demonstração para futura integração. Não informe dados reais de cartão até conectar a gateway.</p>
       </div>
     </section>
 
@@ -266,6 +268,25 @@
         selected.textContent = selectedPlan;
         document.getElementById('pix').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
+    });
+
+    // Máscaras visuais dos campos (não enviam nem armazenam dados de cartão).
+    const cardNumberInput = document.getElementById('cardNumber');
+    const cardCvvInput = document.getElementById('cardCvv');
+    const cardExpiryInput = document.getElementById('cardExpiry');
+
+    [cardNumberInput, cardCvvInput].forEach((field) => {
+      field.addEventListener('input', () => {
+        field.value = field.value.replace(/\D/g, '').slice(0, field === cardNumberInput ? 16 : 5);
+      });
+    });
+
+    cardExpiryInput.addEventListener('input', () => {
+      const digits = cardExpiryInput.value.replace(/\D/g, '').slice(0, 4);
+      // Insere a barra logo depois dos dois dígitos do mês.
+      cardExpiryInput.value = digits.length >= 2
+        ? digits.slice(0, 2) + '/' + digits.slice(2)
+        : digits;
     });
 
     const pixForm = document.getElementById('pixForm');
