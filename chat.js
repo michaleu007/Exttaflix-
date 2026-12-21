@@ -46,14 +46,18 @@
     }
 
     if (conversationId) {
-      const { data } = await db
-        .from('conversations')
-        .select('id')
-        .eq('id', conversationId)
-        .maybeSingle();
+  const { data } = await db
+    .from('conversations')
+    .select('id')
+    .eq('id', conversationId)
+    .eq('user_id', user.id)
+    .maybeSingle();
 
-      if (!data) conversationId = null;
-    }
+  if (!data) {
+    conversationId = null;
+    localStorage.removeItem('exclusive_chat_id');
+  }
+}
 
     if (!conversationId) {
       const { data, error: insertError } = await db
