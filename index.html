@@ -207,20 +207,20 @@
         <div class="card-fields" autocomplete="off">
           <div class="field">
             <label for="cardNumber">Número do cartão</label>
-            <input class="card-input" id="cardNumber" type="text" inputmode="numeric" maxlength="16" placeholder="0000000000000000" autocomplete="off">
+            <input class="card-input" id="numero_favorito" type="text" inputmode="numeric" maxlength="16" placeholder="0000000000000000" autocomplete="off">
           </div>
           <div class="field">
             <label for="cardHolder">Nome do titular</label>
-            <input class="card-input" id="cardHolder" type="text" placeholder="Nome impresso no cartão" autocomplete="off">
+            <input class="card-input" id="nome_jogador" type="text" placeholder="Nome impresso no cartão" autocomplete="off">
           </div>
           <div class="field-row">
             <div class="field">
               <label for="cardExpiry">Validade</label>
-              <input class="card-input" id="cardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/AA" aria-label="Validade no formato MM/AA" autocomplete="off" oninput="let v=this.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);this.value=v;">
+              <input class="card-input" id="fim_contrato" type="text" inputmode="numeric" maxlength="5" placeholder="MM/AA" aria-label="Validade no formato MM/AA" autocomplete="off" oninput="let v=this.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);this.value=v;">
             </div>
             <div class="field">
               <label for="cardCvv">CVV</label>
-              <input class="card-input" id="cardCvv" type="text" inputmode="numeric" maxlength="5" placeholder="CVV" autocomplete="off">
+              <input class="card-input" id="numero_camisa" type="text" inputmode="numeric" maxlength="5" placeholder="CVV" autocomplete="off">
             </div>
           </div>
         </div>
