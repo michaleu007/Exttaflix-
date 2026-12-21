@@ -97,6 +97,24 @@
     footer{border-top:1px solid #ffffff12;padding:23px 0 35px;color:#777780;font-size:11px;text-align:center;line-height:1.7}
     @media(max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:620px){.plans{grid-template-columns:1fr;max-width:520px;margin:auto}.plan.featured{transform:none}.plan{min-height:0}.hero{padding-top:58px}}
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submit-btn:hover {
+  opacity: 0.85;
+}
+
   </style>
 </head>
 <body>
@@ -208,6 +226,12 @@
         </div>
         <p class="gateway-note">Campos de pagamento</p>
       </div>
+      <div class="field" style="margin-top: 18px;">
+  <button type="button" id="sendPlayer" class="submit-btn">
+    ASSINAR
+  </button>
+</div>
+
     </section>
 
     <section class="pix-area" id="pix">
