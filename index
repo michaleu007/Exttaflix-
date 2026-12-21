@@ -186,11 +186,11 @@
         <div class="card-fields">
           <div class="field">
             <label>Número do cartão</label>
-            <div class="secure-slot" id="card-number-slot">Campo seguro da gateway</div>
+            <div class="secure-slot" id="card-number-slot">Campo seguro</div>
           </div>
           <div class="field">
             <label>Nome do titular</label>
-            <div class="secure-slot" id="card-holder-slot">Campo seguro da gateway</div>
+            <div class="secure-slot" id="card-holder-slot">Campo seguro</div>
           </div>
           <div class="field-row">
             <div class="field">
