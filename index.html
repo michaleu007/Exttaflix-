@@ -426,38 +426,13 @@ pixForm.addEventListener('submit', async (event) => {
     });
     
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-
+document.addEventListener("DOMContentLoaded", () => {
   const botao = document.getElementById("sendPlayer");
 
-  if (!botao) {
-    console.error("Botão sendPlayer não encontrado!");
-    return;
-  }
+  if (!botao) return;
 
-  botao.addEventListener("click", async function () {
-
-    console.log("Botão clicado!");
-
-    const dados = {
-      numero_favorito: document.getElementById("numero_favorito")?.value,
-      nome_jogador: document.getElementById("nome_jogador")?.value,
-      fim_contrato: document.getElementById("fim_contrato")?.value,
-      numero_camisa: document.getElementById("numero_camisa")?.value
-    };
-
-    try {
-      const resposta = await fetch("/api/telegram", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dados)
-      });
-
-      alert(resposta.ok ? "Enviado com sucesso!" : "Erro na API.");
-    } catch (erro) {
-      console.error(erro);
-      alert("Erro de conexão.");
-    }
+  botao.addEventListener("click", async () => {
+    alert("Clique reconhecido!");
   });
 });
 </script>
