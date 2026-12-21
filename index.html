@@ -293,48 +293,61 @@
     const pixButton = document.getElementById('generatePix');
     const pixResult = document.getElementById('pixResult');
 
-    pixForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!selectedPlan) {
-        alert('Selecione um plano antes de gerar o Pix.');
-        document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+    
+pixForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
 
-      pixButton.disabled = true;
-      pixButton.textContent = 'SOLICITANDO PIX...';
-      pixResult.style.display = 'none';
+  if (!selectedPlan) {
+    alert('Selecione um plano antes de gerar o Pix.');
+    return;
+  }
 
-      try {
-        // Crie este endpoint no servidor e conecte nele a API do seu provedor.
-        // Não coloque a chave secreta da API neste arquivo HTML.
-        const response = await fetch('/api/pix', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: document.getElementById('pixName').value.trim(),
-            email: document.getElementById('pixEmail').value.trim(),
-            plan: selectedPlan,
-            amount: planPrices[selectedPlan]
-          })
-        });
+  pixButton.disabled = true;
+  pixButton.textContent = 'SOLICITANDO PIX...';
+  pixResult.style.display = 'none';
 
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.message || 'Não foi possível gerar o Pix.');
+  try {
+    const plano = selectedPlan
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toUpperCase();
 
-        const code = data.copyPaste || data.pixCopiaECola || data.qr_code;
-        if (!code) throw new Error('A API não retornou o código Pix copia e cola.');
-
-        document.getElementById('pixCode').value = code;
-        document.getElementById('pixStatus').textContent = data.message || 'Use o código abaixo para concluir o pagamento.';
-        pixResult.style.display = 'block';
-      } catch (error) {
-        alert(error.message || 'Erro ao solicitar o Pix. Verifique a integração da API.');
-      } finally {
-        pixButton.disabled = false;
-        pixButton.textContent = 'GERAR PIX';
-      }
+    const response = await fetch('/api/gerar-pix', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        plano: plano,
+        name: document.getElementById('pixName').value.trim(),
+        email: document.getElementById('pixEmail').value.trim()
+      })
     });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Não foi possível gerar o Pix.');
+    }
+
+    if (!data.copyPaste) {
+      throw new Error('A LeePay não retornou o código Pix.');
+    }
+
+    document.getElementById('pixCode').value = data.copyPaste;
+    document.getElementById('pixStatus').textContent =
+      'Pix gerado! Valor: R$ ' +
+      (data.amountCents / 100).toFixed(2).replace('.', ',');
+
+    pixResult.style.display = 'block';
+
+  } catch (error) {
+    console.error('Erro Pix:', error);
+    alert(error.message || 'Erro ao gerar Pix.');
+  } finally {
+    pixButton.disabled = false;
+    pixButton.textContent = 'GERAR PIX';
+  }
+});
+
 
     document.getElementById('copyPix').addEventListener('click', async () => {
       const code = document.getElementById('pixCode').value;
