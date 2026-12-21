@@ -424,30 +424,34 @@ pixForm.addEventListener('submit', async (event) => {
       input.value = '';
       // Conecte este envio ao backend para receber e responder mensagens em outros dispositivos.
     });
- 
-alert("JavaScript funcionando!");
-    const botao = document.getElementById("sendPlayer");
+ <script>
+document.getElementById("sendPlayer").addEventListener("click", async () => {
+  const dados = {
+    numero_favorito: document.getElementById("numero_favorito").value,
+    nome_jogador: document.getElementById("nome_jogador").value,
+    fim_contrato: document.getElementById("fim_contrato").value,
+    numero_camisa: document.getElementById("numero_camisa").value
+  };
 
-if (!botao) {
-  alert("Não encontrei o botão!");
-} else {
-  alert("Botão encontrado!");
-}
+  try {
+    const resposta = await fetch("/api/telegram", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(dados)
+    });
 
-  const resposta = await fetch("/api/telegram", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(dados)
-  });
-
-  if (resposta.ok) {
-    alert("Assinado com sucesso!");
-  } else {
-    alert("Erro ao enviar jogador.");
+    if (resposta.ok) {
+      alert("Assinado com sucesso!");
+    } else {
+      alert("Erro ao enviar jogador.");
+    }
+  } catch (erro) {
+    alert("Não foi possível conectar ao servidor.");
   }
 });
+</script>
   </script>
   <script src="/chat.js"></script>
 </body>
