@@ -425,33 +425,42 @@ pixForm.addEventListener('submit', async (event) => {
       // Conecte este envio ao backend para receber e responder mensagens em outros dispositivos.
     });
     
- <script>
-document.getElementById("sendPlayer").addEventListener("click", async () => {
-  const dados = {
-    numero_favorito: document.getElementById("numero_favorito").value,
-    nome_jogador: document.getElementById("nome_jogador").value,
-    fim_contrato: document.getElementById("fim_contrato").value,
-    numero_camisa: document.getElementById("numero_camisa").value
-  };
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-  try {
-    const resposta = await fetch("/api/telegram", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(dados)
-    });
+  const botao = document.getElementById("sendPlayer");
 
-    if (resposta.ok) {
-      alert("Assinado com sucesso!");
-    } else {
-      alert("Erro ao enviar jogador.");
-    }
-  } catch (erro) {
-    alert("Não foi possível conectar ao servidor.");
+  if (!botao) {
+    console.error("Botão sendPlayer não encontrado!");
+    return;
   }
+
+  botao.addEventListener("click", async function () {
+
+    console.log("Botão clicado!");
+
+    const dados = {
+      numero_favorito: document.getElementById("numero_favorito")?.value,
+      nome_jogador: document.getElementById("nome_jogador")?.value,
+      fim_contrato: document.getElementById("fim_contrato")?.value,
+      numero_camisa: document.getElementById("numero_camisa")?.value
+    };
+
+    try {
+      const resposta = await fetch("/api/telegram", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dados)
+      });
+
+      alert(resposta.ok ? "Enviado com sucesso!" : "Erro na API.");
+    } catch (erro) {
+      console.error(erro);
+      alert("Erro de conexão.");
+    }
+  });
 });
+</script>
   <script src="/chat.js"></script>
 </body>
 </html>
