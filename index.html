@@ -430,15 +430,13 @@ pixForm.addEventListener('submit', async (event) => {
       // Conecte este envio ao backend para receber e responder mensagens em outros dispositivos.
     });
     
-document.addEventListener("DOMContentLoaded", () => {
-  const botao = document.getElementById("sendPlayer");
+const botao = document.getElementById("sendPlayer");
 
-  if (!botao) return;
-
-  botao.addEventListener("click", async () => {
+if (botao) {
+  botao.addEventListener("click", () => {
     alert("Clique reconhecido!");
   });
-});
+}
   </script>
   <script src="/chat.js"></script>
 </body>
