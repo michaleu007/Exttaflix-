@@ -320,7 +320,9 @@ console.log("Plano:", document.getElementById("selectedPlan"));
     const pixButton = document.getElementById('generatePix');
     const pixResult = document.getElementById('pixResult');
 
-    
+   pixButton.addEventListener('click', () => {
+  alert('BOTÃO PIX FUNCIONANDO!');
+}); 
 pixForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
