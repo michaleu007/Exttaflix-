@@ -98,23 +98,6 @@
     @media(max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:620px){.plans{grid-template-columns:1fr;max-width:520px;margin:auto}.plan.featured{transform:none}.plan{min-height:0}.hero{padding-top:58px}}
 
-.submit-btn {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 8px;
-  background: #e00000;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.submit-btn:hover {
-  opacity: 0.85;
-}
-
   </style>
 </head>
 <body>
@@ -430,13 +413,7 @@ pixForm.addEventListener('submit', async (event) => {
       // Conecte este envio ao backend para receber e responder mensagens em outros dispositivos.
     });
     
-const botao = document.getElementById("sendPlayer");
 
-if (botao) {
-  botao.addEventListener("click", () => {
-    alert("Clique reconhecido!");
-  });
-}
   </script>
   <script src="/chat.js"></script>
 </body>
